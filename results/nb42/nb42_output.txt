@@ -1,0 +1,14 @@
+[1] root of 1 - u - tau(sqrt u): u* = 0.3100031  (paper: 0.31; f(0.31) = 1.50e-05 > 0)
+[1] Pi needed at E = 8, 16, 24, 32: ['0.956680', '0.979545', '0.986612', '0.990050']  rounded up to 4 digits: ['0.9567', '0.9796', '0.9867', '0.9901']
+[1] tau(s)/s^3 at s = 1e-3, 3e-3, 1e-2: [2.6687 2.6727 2.6867] (-> 8/3 = 2.6667)
+[1] C6 (E = 8, Pi = 0.99): u = 0.0704, bound from Pi alone 1 - u - tau(sqrt u) = 0.86919
+[2] telescoping (E = 8, Haar gates): max |G_Ad - G_state| = 9.4e-16
+[3] 32 gate sets: max of max|sigma^2 - 1| / (s^2 + tau(s)) = 0.705  (<= 1 required)
+[3] single flip (q = 0.02, E = 5..12): max | ||G - I|| - q | = 5.2e-15
+[4] 36 gate sets: charge walk reproduces the spectrum of G to 1.0e-14; orders 0 (off-diagonal) and 1: max entry 4.1e-16
+[4] max row sum of G_2 / s^2 = 1.000 (single flips: min 0.999994, max 1.000000); max row sum of the remainder / tau(s) = 0.156
+[5] C6 gates: Pi = 0.990000, sigma_min/sigma_max(J) = 4.8e-15, s = 0.2577
+[5] C6: sigma_min(D_S)^2 measured = 0.9849; bound with this s: 0.8785; bound from Pi alone: 0.8692
+[6] E = 8, Pi = 0.99: max found 1 - sigma_min^2 = 0.0306 = 0.435 (E-1) ln(1/Pi)  (36 s)
+[6] E = 16, Pi = 0.99: max found 1 - sigma_min^2 = 0.0617 = 0.409 (E-1) ln(1/Pi)  (262 s)
+total time 331 s

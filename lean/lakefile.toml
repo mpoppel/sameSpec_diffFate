@@ -1,0 +1,18 @@
+name = "PhaseLocking"
+defaultTargets = ["PhaseLocking", "InitResults"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.28.0"
+
+# Sections 3-4 and Appendices A.1-A.3 of the paper (circuits, Jacobians, phase-locking, tangent count)
+[[lean_lib]]
+name = "PhaseLocking"
+globs = ["PhaseLocking"]
+
+# Sections 4-5 and Appendices A.4-A.7 (rigidity, private fraction, path structure, no-flip identity, branches)
+# LinSlow is kept for the record; the paper does not use it.
+[[lean_lib]]
+name = "InitResults"
+roots = ["PathStructure", "InitProduct", "LinSlow", "InitBridge", "SaddleBounds", "NoFlipPoint", "Rigidity", "QSPBranch", "EndGate", "RootFactor", "PathExpansion", "TopCoef", "EndGateCircuit", "Jensen", "JensenCircuit", "JensenBranch", "LayerStrip", "LayerStripFull", "NoFlipBook", "FrameLink", "ExtremeMax", "Realise", "BranchCount", "FrameLink2", "Cor54", "RigidCore", "RigidChart", "RigidSmooth", "RigidGauge", "RigidOrbit", "RigidA11", "RigidMain", "RigidCov", "RigidUniform", "RigidPrivate", "PrivatePull", "Prop52", "RealiseSU", "SinglePath", "StripSU", "BridgeData", "NoFlipJ", "NoFlipA16", "AncillaSym", "AncillaCount", "BranchFacts", "Wlog", "AxisGeneric", "NoFlipControl", "MultiGate", "BridgeAncilla", "ReadoutFactor", "SpinorIdentities", "GateBounds", "StateGram", "GramAverage", "GateControl", "PrivacyBound", "ExtremeOnto", "CircleTools", "PrivateMove", "ReadoutRows", "ExtremeFacts", "PrivacyMoves", "PrivacyExtreme", "CornerIdentity", "CornerExpansion", "NnfGate", "NnfWalk", "NnfMass", "NnfHarvest", "NnfRows", "NnfProd", "NnfLink", "NnfMain", "NnfCor", "NnfSingle", "NnfSingleMain", "NnfSingleAttain"]

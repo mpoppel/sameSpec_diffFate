@@ -1,0 +1,7 @@
+test,prediction,result,verdict
+P0,80 and 120 digits agree to relative 1e-10 in every measure (5 points per 1/k cell),max relative difference 2.6e-15,HOLDS
+P1,"E=32 1/k, 80 digits: median two smallest sigma <= 1e-6 sigma_max, median third >= 10 x median second","sv1 7.1e-26, sv2 8.8e-26, sv3 1.6e-19",HOLDS
+P2 E=24,"1/k, 80 digits: band privacy non-decreasing in B=1,2,4,8 at >= 90% of points",monotone 92% of 40,HOLDS
+P2 E=32,"1/k, 80 digits: band privacy non-decreasing in B=1,2,4,8 at >= 90% of points",monotone 92% of 40,HOLDS
+P3,control: float64 and 80-digit values within a factor 2 in >= 90% of comparisons (points with f64 sv2 >= 1e-12),100.0% of 912 comparisons,HOLDS
+P4,"E=32 1/k: gate perturbations of the unitarisation size change band privacy B=1,2 by at most a factor 2 at the median point",median max |log10 change| 0.00 (factor 1); 95% of points within factor 2,HOLDS

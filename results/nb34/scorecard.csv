@@ -1,0 +1,13 @@
+test,prediction,result,verdict
+A0,counts at NB33 budgets equal NB33 within 2,50/50 cells agree; none differ,HOLDS
+A1 qng_haar,H_budget if >= 20/30 everywhere; H_stall if gain <= 3 everywhere,"bump 4->9, gasprice 6->30, ibmclose 2->30",mixed
+A1 lbfgs_haar,H_budget if >= 20/30 everywhere; H_stall if gain <= 3 everywhere,"nottem 9->10, gasprice 19->21",H_stall
+A2,GD/min-phase median steps <= 5000 everywhere; median work below L-BFGS/Haar on >= 4 of 5,"steps flat 100, bump 100, nottem 200, gasprice 700, ibmclose 100; work below L-BFGS on 5/5",HOLDS
+B1a,converged no-flip: Pi/(2|c_E|) >= 2 in >= 90%; converged Haar (if >= 4): <= 1.5 in >= 75%,no-flip 96% of 45 (median 7.32); Haar nan% of 0,HOLDS
+B1b,converged no-flip: rho >= 1e-3 along the path in >= 80%; Haar: min rho <= 1e-4 in >= 90%,no-flip 100% of 45 (median min rho 2.0e-01); Haar 98% (median 8.2e-10),HOLDS
+B1c,"no-flip, unconverged at 2.5k: Pi/(2|c_E|) at 2.5k predicts convergence by 20k, AUC >= 0.7","AUC 0.62 (22 converge, 15 do not)",FAILS
+B2a flat,converged count does not increase with eps (Spearman <= -0.8),"[30, 25, 19, 11, 3, 0] for eps [0.1, 0.3, 0.5, 0.7, 0.9, 0.995]; Spearman -1.00",HOLDS
+B2b flat,eps=0.9 <= Haar+3; eps=0.3 >= 25/30 on flat,"eps 0.9: 3, Haar 4; eps 0.3: 25",HOLDS
+B2a 1/k,converged count does not increase with eps (Spearman <= -0.8),"[24, 2, 0, 0, 0, 0] for eps [0.1, 0.3, 0.5, 0.7, 0.9, 0.995]; Spearman -0.85",HOLDS
+B2b 1/k,eps=0.9 <= Haar+3; eps=0.3 >= 25/30 on flat,"eps 0.9: 0, Haar 0; eps 0.3: 2",HOLDS
+C1,flip probabilities equal those of the same-branch realisation to 1e-6 at >= 95% of usable points,83.7% of 239 (max 1.0e+00),FAILS

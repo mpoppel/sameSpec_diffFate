@@ -1,0 +1,26 @@
+test,prediction,result,verdict
+C1,"corner coefficient = top coefficient of the restricted 1D circuit, to 1e-12, every corner",max abs difference 7.9e-16 over 1680 corners,HOLDS
+C2,"|c_k| = 1/2 Pi_s sin(alpha) sin(beta) (flip-toggled no-flip product), to 1e-12, every corner",max abs difference 7.1e-15 over 1680 corners,HOLDS
+C3,"d=2, eps=0.05, E=3,4: alternating median |c(E,-E)| <= 1e-6 and |c(E,E)| >= 0.05; blocked median |c(E,-E)| >= 1e-5","E=3: alt (+-) 2.7e-14, alt (++) 0.28, block (+-) 7.9e-04; E=4: alt (+-) 2.1e-16, alt (++) 0.40, block (+-) 1.0e-03",HOLDS
+U1 flat,uniform converges in <= 12 of 30,9 of 30,HOLDS
+U2 flat,"start: median Pi <= 1e-6, median k_a, k_b in [9, 15]","Pi 4.7e-11, k_a 12, k_b 12",HOLDS
+U3 flat,converged count within 6 of NB33 S1 Haar (same targets and seeds),"uniform 9, Haar 4",HOLDS
+U1 1/k,uniform converges in <= 12 of 30,0 of 30,HOLDS
+U2 1/k,"start: median Pi <= 1e-6, median k_a, k_b in [9, 15]","Pi 4.7e-11, k_a 12, k_b 12",HOLDS
+U3 1/k,converged count within 6 of NB33 S1 Haar (same targets and seeds),"uniform 0, Haar 0",HOLDS
+B1 E=24,flat: median top-4 residual share >= 0.6,0.98 (40 points),HOLDS
+B2 E=24 flat,"median rho(E-1), rho(E-2) <= 1e-3; band privacy non-decreasing in B=1,2,4,8 at >= 90%","rho(E-1) 9.8e-05, rho(E-2) 1.5e-04, monotone 95% (40 points)",HOLDS
+B3 E=24 flat,median two smallest singular values <= 1e-6 sigma_max; median third >= 10 x median second,"sv1 7.8e-07, sv2 9.8e-07, sv3 1.1e-03",HOLDS
+B2 E=24 1/k,"median rho(E-1), rho(E-2) <= 1e-3; band privacy non-decreasing in B=1,2,4,8 at >= 90%","rho(E-1) 3.4e-08, rho(E-2) 1.9e-08, monotone 88% (40 points)",FAILS
+B3 E=24 1/k,median two smallest singular values <= 1e-6 sigma_max; median third >= 10 x median second,"sv1 3.1e-15, sv2 3.9e-15, sv3 3.6e-10",HOLDS
+B1 E=32,flat: median top-4 residual share >= 0.6,0.90 (40 points),HOLDS
+B2 E=32 flat,"median rho(E-1), rho(E-2) <= 1e-3; band privacy non-decreasing in B=1,2,4,8 at >= 90%","rho(E-1) 3.1e-07, rho(E-2) 2.3e-07, monotone 90% (40 points)",HOLDS
+B3 E=32 flat,median two smallest singular values <= 1e-6 sigma_max; median third >= 10 x median second,"sv1 8.4e-11, sv2 1.2e-10, sv3 3.1e-07",HOLDS
+B2 E=32 1/k,"median rho(E-1), rho(E-2) <= 1e-3; band privacy non-decreasing in B=1,2,4,8 at >= 90%","rho(E-1) 1.5e-07, rho(E-2) 1.4e-08, monotone 10% (40 points)",FAILS
+B3 E=32 1/k,median two smallest singular values <= 1e-6 sigma_max; median third >= 10 x median second,"sv1 7.2e-17, sv2 8.1e-17, sv3 9.7e-17",FAILS
+B4 E=16 flat,min-phase realisations: rho >= 0.5 for each of E..E-3 at >= 90% of points,100% of 36 (dropped 0),HOLDS
+B4 E=16 1/k,min-phase realisations: rho >= 0.5 for each of E..E-3 at >= 90% of points,100% of 40 (dropped 0),HOLDS
+B4 E=24 flat,min-phase realisations: rho >= 0.5 for each of E..E-3 at >= 90% of points,100% of 40 (dropped 0),HOLDS
+B4 E=24 1/k,min-phase realisations: rho >= 0.5 for each of E..E-3 at >= 90% of points,100% of 40 (dropped 0),HOLDS
+B4 E=32 flat,min-phase realisations: rho >= 0.5 for each of E..E-3 at >= 90% of points,100% of 40 (dropped 0),HOLDS
+B4 E=32 1/k,min-phase realisations: rho >= 0.5 for each of E..E-3 at >= 90% of points,100% of 40 (dropped 0),HOLDS

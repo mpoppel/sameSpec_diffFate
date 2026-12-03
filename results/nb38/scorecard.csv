@@ -1,0 +1,5 @@
+test,prediction,result,verdict
+S1,"adam_haar1 <= 12/30 on bump, nottem, gasprice, ibmclose","bump 1, nottem 1, gasprice 1, ibmclose 0",HOLDS
+S2,"adam_haar_t1 <= 12/30 on bump, nottem, gasprice, ibmclose","bump 1, nottem 1, gasprice 0, ibmclose 0",HOLDS
+S3,adam_minphase_t1 >= 25/30 everywhere,"flat 30, bump 30, nottem 30, gasprice 30, ibmclose 30",HOLDS
+S4,adam_minphase (NB34) - adam_haar1 >= 15 everywhere,"flat 15, bump 29, nottem 29, gasprice 29, ibmclose 30",HOLDS

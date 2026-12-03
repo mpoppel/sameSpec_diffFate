@@ -1,0 +1,30 @@
+test,prediction,result,verdict
+S1a flat,"kappa >= 27, no-flip >= 25, min-phase >= 25 of 30","kappa 30, no-flip 30, min-phase 30 of 30",HOLDS
+S1b flat,Haar <= 12 of 30,Haar 4 of 30,HOLDS
+S1a 1/k,"kappa >= 27, no-flip >= 25, min-phase >= 25 of 30","kappa 30, no-flip 24, min-phase 30 of 30",FAILS
+S1b 1/k,Haar <= 12 of 30,Haar 0 of 30,HOLDS
+S1c,"all-flip <= Haar per family, < Haar pooled","all-flip [0, 0] vs Haar [4, 0] (flat, 1/k)",HOLDS
+S1d,"all-flip start median rank J <= 25; no-flip, kappa, min-phase full rank (49) in >= 90%","all-flip median 15; full-rank shares noflip 100%, kappa 100%, minphase 100%, haar 3%",HOLDS
+S1e,"converged: final Pi >= 0.5 in >= 90% (no-flip, kappa, min-phase); < 0.5 in >= 90% (Haar, if >= 5 converge)",extreme-start arms 72% of 174; Haar 100% of 4,not testable
+T1,"KS p >= 0.01 for -ln Pi ~ Gamma(E-1, 1) at every E","E=8: p=0.73, E=16: p=0.31, E=24: p=0.64, E=32: p=0.32",HOLDS
+T2,"identity (both forms) to relative 1e-30 at 50 digits, Haar starts and trained points","max relative error 2.1e-47 over 80 points (40 Haar, 40 trained); float64 max 4.6e+01",HOLDS
+T3a,log t = sum eps_j lambda_j to 1e-6 in >= 99% of branches,"100.0% (max deviation 3.0e-14, n=2000)",HOLDS
+T3b,sample mean Pi within 3 SE of 2 gamma (prod cosh la + prod cosh lb) for >= 9/10 functions,10/10 (|z| max 1.9),HOLDS
+T3c,floor Pi >= 2|c_E| at every branch,100.0% of 2000; median Pi/(2|c_E|) 1.26,HOLDS
+T3d,min-phase Pi = G+ + G- + gamma^2 (1/G+ + 1/G-) to 1e-8,max relative error 8.3e-16 over 160 targets,HOLDS
+T3e,four extreme combinations share Pi to 1e-8,max relative spread 5.1e-16 over 40 targets,HOLDS
+T3f,total flip <= 1/2 int log 1/(1-f^2) <= <f^2>/(2(1-|f|^2)),100% of 160,HOLDS
+T4a,"every k_a change has window min f <= -1+1e-2, every k_b change window max f >= 1-1e-2","k_a 14/14, k_b 18/18",HOLDS
+T4b,"(k_a, k_b) at half equals end in >= 90% of unconverged runs",95% of 38 runs,HOLDS
+T5,sigma_min(J) <= ||P J_top^T||_2 (+1e-12 sigma_max) at 100% of S1 points,100.0% of 900; second step 100.0%,HOLDS
+R1(E=16),min-phase rho >= 0.5 at >= 90% of points; run median rho <= 1e-3,100% of 45 points; run median 2.8e-03,FAILS
+R3(E=16),restart from min-phase >= 90%; random branch within 10 points of run,"min 100%, random 38%, run 13%",FAILS
+R4(E=16),branch reset converges in >= 90% within 25k,40/40 (plain GD 12/40; median 500 steps; skipped 0),HOLDS
+R1(E=32),min-phase rho >= 0.5 at >= 90% of points; run median rho <= 1e-3,100% of 79 points; run median 1.2e-06,HOLDS
+R3(E=32),restart from min-phase >= 90%; random branch within 10 points of run,"min 100%, random 4%, run 1%",HOLDS
+R4(E=32),branch reset converges in >= 90% within 25k,40/40 (plain GD 0/40; median 500 steps; skipped 0),HOLDS
+D1-P0,"serial Adam/Haar median lexc in [-4.5, -1.5] on each real series; ancilla <= -10","gasprice: serial -2.7, ancilla -16.0; ibmclose: serial -2.7, ancilla -16.0; nottem: serial -3.3, ancilla -15.8",HOLDS
+D1-P1,GD/Haar at optimum <= 10/30 on each data set,"bump 0, flat 0, gasprice 0, ibmclose 0, nottem 0",HOLDS
+D1-P2,lbfgs_haar and qng_haar at optimum >= 20/30 on each data set,"lbfgs_haar: bump 23, flat 26, gasprice 19, ibmclose 28, nottem 9; qng_haar: bump 4, flat 30, gasprice 6, ibmclose 2, nottem 29",FAILS
+D1-P3,gd_kappa and gd_minphase at optimum >= 20/30 on each data set,"gd_kappa: bump 28, flat 30, gasprice 30, ibmclose 28, nottem 30; gd_minphase: bump 30, flat 30, gasprice 30, ibmclose 30, nottem 30",HOLDS
+D1-P4,gd_reset at optimum >= 20/30 on each data set,"gd_reset: bump 30, flat 30, gasprice 30, ibmclose 30, nottem 30",HOLDS
